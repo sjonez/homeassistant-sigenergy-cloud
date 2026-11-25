@@ -101,6 +101,11 @@ class PowerLimitNumberTest(unittest.TestCase):
         entity = _power_limit({"maxLimitationOwner": "11.500"})
         self.assertEqual(entity.native_value, 11.5)
 
+    def test_zero_owner_limit_is_zero(self) -> None:
+        self.assertEqual(
+            _power_limit({"maxLimitationOwner": "0.000"}).native_value, 0.0
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
